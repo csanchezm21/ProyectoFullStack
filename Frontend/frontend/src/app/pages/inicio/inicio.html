@@ -22,26 +22,40 @@
 
     <h2>Productos disponibles</h2>
 
-    <!-- Recorremos la lista de productos recibidos desde .NET -->
-    @for (producto of productos; track producto.id) {
+    <!-- Verificamos si los productos todavía se están cargando -->
+@if (cargando) {
 
-      <article class="producto">
+  <p>Cargando productos...</p>
 
-        <!-- Mostramos la información de cada producto -->
-        <h3>{{ producto.nombre }}</h3>
+} @else if (mensajeError) {
 
-        <p>Precio: {{ producto.precio }}</p>
+  <!-- Mostramos el mensaje si ocurrió un error -->
+  <p>{{ mensajeError }}</p>
 
-        <p>Stock disponible: {{ producto.stock }}</p>
+} @else if (productos.length > 0) {
 
-      </article>
+  <!-- Recorremos la lista de productos recibidos desde .NET -->
+  @for (producto of productos; track producto.id) {
 
-    } @empty {
+    <article class="producto">
 
-      <!-- Este mensaje aparece si no hay productos registrados -->
-      <p>No hay productos disponibles.</p>
+      <!-- Mostramos la información de cada producto -->
+      <h3>{{ producto.nombre }}</h3>
 
-    }
+      <p>Precio: {{ producto.precio | currency:'COP':'symbol-narrow':'1.0-0':'es-CO' }}</p>
+
+      <p>Stock disponible: {{ producto.stock }}</p>
+
+    </article>
+
+  }
+
+} @else {
+
+  <!-- Este mensaje aparece cuando no hay productos registrados -->
+  <p>No hay productos disponibles.</p>
+
+}
 
   </section>
 
