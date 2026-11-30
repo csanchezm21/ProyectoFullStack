@@ -1,78 +1,151 @@
 
 /* Contenedor principal de la pantalla de inicio */
 .inicio {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 40px auto;
     padding: 30px;
     font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    border-radius: 12px;
+    background-color: #f8fafc;
+    border-radius: 16px;
 }
 
-/* Estilo del título principal */
+/* Título principal */
 .inicio h1 {
-    color: #1d4ed8;
-    font-size: 32px;
+    color: #1e40af;
+    font-size: 34px;
+    margin-bottom: 10px;
 }
 
-/* Estilo de los párrafos de bienvenida */
+/* Textos de bienvenida */
 .inicio > p {
-    color: #374151;
-    font-size: 18px;
+    color: #475569;
+    font-size: 17px;
     line-height: 1.6;
 }
 
-/* Espacio entre los enlaces de navegación */
+/* Enlaces de navegación */
 .inicio > a {
     display: inline-block;
-    margin: 5px 0;
-    color: #1d4ed8;
+    margin: 8px 12px 8px 0;
+    padding: 10px 18px;
+    color: white;
+    background-color: #2563eb;
+    text-decoration: none;
     font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s;
 }
 
-/* Contenedor de la sección de productos */
+/* Efecto al pasar el cursor */
+.inicio > a:hover {
+    background-color: #1d4ed8;
+}
+
+/* Sección del catálogo */
 .productos {
-    margin-top: 35px;
+    margin-top: 40px;
 }
 
-/* Título de la sección de productos */
+/* Título del catálogo */
 .productos h2 {
-    color: #1f2937;
-    margin-bottom: 20px;
+    color: #1e293b;
+    font-size: 26px;
+    margin-bottom: 25px;
 }
 
-/* Tarjeta individual de cada producto */
+/* Cuadrícula donde se organizan las tarjetas */
+.lista-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+/* Tarjeta individual */
 .producto {
     background-color: white;
-    border: 1px solid #dbeafe;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Imagen del producto */
+.imagen-producto {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #f8fafc;
     border-radius: 10px;
-    padding: 20px;
     margin-bottom: 15px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Efecto visual de la tarjeta */
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 /* Nombre del producto */
 .producto h3 {
     color: #1d4ed8;
+    font-size: 20px;
     margin-top: 0;
-    font-size: 21px;
+    margin-bottom: 18px;
 }
 
-/* Precio y cantidad disponible */
+/* Información del producto */
 .producto p {
-    color: #374151;
-    font-size: 16px;
-    margin: 8px 0;
+    color: #475569;
+    font-size: 15px;
+    margin: 10px 0;
 }
 
-/* Adaptación para pantallas pequeñas */
-@media (max-width: 600px) {
+/* Precio destacado del producto */
+.producto .precio {
+    color: #c975ef;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+/* Indicador de unidades disponibles */
+.producto .stock {
+    display: inline-block;
+    padding: 7px 12px;
+    color: #1d4ed8;
+    background-color: #eff6ff;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Adaptación para tabletas */
+@media (max-width: 768px) {
     .inicio {
-        margin: 15px;
-        padding: 20px;
+        margin: 20px;
+        padding: 22px;
     }
 
     .inicio h1 {
-        font-size: 25px;
+        font-size: 28px;
+    }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 480px) {
+    .inicio {
+        margin: 10px;
+        padding: 18px;
+    }
+
+    .inicio h1 {
+        font-size: 24px;
+    }
+
+    .productos {
+        grid-template-columns: 1fr;
     }
 }

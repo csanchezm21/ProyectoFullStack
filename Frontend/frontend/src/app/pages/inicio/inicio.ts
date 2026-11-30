@@ -21,6 +21,32 @@ export class Inicio implements OnInit {
   // Variable donde almacenaremos los productos recibidos del Backend
 productos: Producto[] = [];
 
+// Devuelve la imagen correspondiente a cada producto
+obtenerImagen(nombre: string): string {
+
+  // Convertimos el nombre a minúsculas para facilitar la comparación
+  const nombreProducto = nombre.toLowerCase();
+
+  if (nombreProducto.includes('monitor')) {
+    return '/images/monitor.jpg';
+  }
+
+  if (nombreProducto.includes('audifonos')) {
+    return '/images/audifonos.jpg';
+  }
+
+  if (nombreProducto.includes('teclado')) {
+    return '/images/teclado.jpg';
+  }
+
+  if (nombreProducto.includes('cpu')) {
+    return '/images/cpu.jpg';
+  }
+
+  // Imagen predeterminada si no encontramos una coincidencia
+  return '/images/monitor.jpg';
+}
+
 // Indica si estamos esperando la respuesta del Backend
 cargando: boolean = true;
 
