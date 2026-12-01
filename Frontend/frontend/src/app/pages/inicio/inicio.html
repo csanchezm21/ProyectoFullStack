@@ -20,7 +20,23 @@
   <!-- Sección donde mostraremos los productos del Backend -->
   <section class="productos">
 
-    <h2>Productos disponibles</h2>
+        <!-- Encabezado del catálogo -->
+    <div class="encabezado-catalogo">
+
+      <div>
+        <h2>Explora nuestros productos</h2>
+
+        <p>
+          Encuentra tecnología y accesorios para tu día a día.
+        </p>
+      </div>
+
+      <!-- Cantidad de productos recibidos desde el Backend -->
+      <span class="contador-productos">
+        {{ productos.length }} productos
+      </span>
+
+    </div>
 
     <!-- Verificamos si los productos todavía se están cargando -->
 @if (cargando) {

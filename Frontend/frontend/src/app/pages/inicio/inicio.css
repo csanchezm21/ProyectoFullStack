@@ -80,6 +80,11 @@
     background-color: #f8fafc;
     border-radius: 10px;
     margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+/* Efecto al pasar el cursor sobre la imagen */
+.producto:hover .imagen-producto {
+    transform: scale(1.04);
 }
 
 /* Efecto visual de la tarjeta */
@@ -145,7 +150,41 @@
         font-size: 24px;
     }
 
-    .productos {
-        grid-template-columns: 1fr;
+    .lista-productos {
+    grid-template-columns: 1fr;
     }
+}
+
+/* Encabezado del catálogo */
+.encabezado-catalogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Título del catálogo */
+.encabezado-catalogo h2 {
+    color: #1e293b;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* Descripción del catálogo */
+.encabezado-catalogo p {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Contador de productos */
+.contador-productos {
+    padding: 10px 16px;
+    color: #1d4ed8;
+    background-color: #eff6ff;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
 }
