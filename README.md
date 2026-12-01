@@ -1,74 +1,82 @@
-# 🚀 ProyectoFullStack
+# ProyectoFullStack | Plataforma de gestión de productos y usuarios
 
-Aplicación web Full Stack desarrollada con **ASP.NET Core Web API (.NET 8), C#, SQL Server y Angular**. El proyecto busca implementar un sistema de gestión de usuarios y productos, aplicando buenas prácticas de programación, arquitectura por capas, autenticación y autorización.
+Aplicación web Full Stack desarrollada con **ASP.NET Core Web API (.NET 8), C#, Angular y Microsoft SQL Server**, diseñada para gestionar productos y usuarios mediante una arquitectura desacoplada entre Frontend y Backend.
 
-Actualmente se encuentra en desarrollo y evolución continua como proyecto de aprendizaje y portafolio profesional.
+La solución integra una API REST, persistencia de datos con Entity Framework Core, autenticación basada en JWT y autorización por roles. Su interfaz permite consultar dinámicamente el catálogo de productos, mostrando información comercial mediante una experiencia visual adaptable a diferentes dispositivos.
 
-## 🎯 Objetivo del proyecto
+**Estado:** Desarrollo activo.
 
-Construir una aplicación web que permita gestionar usuarios y productos mediante una arquitectura donde Angular se comunica con un Backend desarrollado en .NET, el cual administra la información almacenada en SQL Server.
+---
 
-## 🛠️ Tecnologías utilizadas
+## Descripción general
 
-### Backend
-- C#
-- ASP.NET Core Web API (.NET 8)
-- Entity Framework Core
-- AutoMapper
-- JWT (JSON Web Token)
-- BCrypt para protección de contraseñas
-- Swagger / OpenAPI
+ProyectoFullStack es una aplicación web orientada a la gestión de productos y usuarios. Su arquitectura separa la presentación, la lógica de negocio y el acceso a datos, facilitando el mantenimiento, la escalabilidad y la evolución de sus funcionalidades.
 
-### Base de datos
-- Microsoft SQL Server
-- SQL Server Management Studio (SSMS)
-- Entity Framework Core Code First
-- Migraciones
+La solución está compuesta por:
 
-### Frontend
-- Angular
-- TypeScript
-- HTML5
-- CSS3
-- RxJS
-- HttpClient
+- **Frontend:** aplicación desarrollada en Angular, responsable de la interfaz y la interacción con el usuario.
+- **Backend:** API REST construida con ASP.NET Core Web API, encargada de procesar solicitudes y ejecutar la lógica de negocio.
+- **Base de datos:** Microsoft SQL Server, utilizado para la persistencia de la información.
 
-### Herramientas
-- Visual Studio 2022
-- Visual Studio Code
-- Git
-- GitHub
-- Node.js y npm
+## Tecnologías y herramientas
 
-## ✅ Funcionalidades implementadas
+| Área | Tecnologías |
+|---|---|
+| Backend | C#, ASP.NET Core Web API, .NET 8 |
+| Acceso a datos | Entity Framework Core |
+| Mapeo de objetos | AutoMapper |
+| Seguridad | JWT, BCrypt, autorización por roles |
+| Base de datos | Microsoft SQL Server |
+| Frontend | Angular, TypeScript |
+| Interfaz | HTML5, CSS3 |
+| Comunicación | API REST, HttpClient, RxJS |
+| Documentación API | Swagger / OpenAPI |
+| Control de versiones | Git y GitHub |
+| Entorno de desarrollo | Visual Studio 2022, Visual Studio Code |
 
-### Backend
-- [x] Configuración de ASP.NET Core Web API.
-- [x] Conexión con SQL Server.
-- [x] Arquitectura organizada por capas.
-- [x] CRUD de productos.
-- [x] Uso de DTOs para transferir información.
-- [x] Validaciones de datos.
-- [x] Manejo centralizado de excepciones.
-- [x] Registro de usuarios.
-- [x] Validación de correos electrónicos únicos.
-- [x] Inicio de sesión.
-- [x] Autenticación mediante JWT.
-- [x] Protección de contraseñas con BCrypt.
-- [x] Autorización mediante roles de Usuario y Administrador.
+---
 
-### Frontend
-- [x] Configuración inicial de Angular.
-- [x] Pantalla de inicio.
-- [x] Pantalla de inicio de sesión.
-- [x] Pantalla de registro.
-- [x] Configuración de rutas.
-- [x] Configuración de HttpClient.
-- [x] Servicio para consumir el Backend.
-- [x] Consulta de productos desde la API.
-- [x] Visualización de productos en tarjetas.
+## Funcionalidades
 
-## 🏗️ Arquitectura del proyecto
+### Gestión de productos
+
+- Operaciones CRUD implementadas en el Backend.
+- Consulta de productos mediante endpoints REST.
+- Validación de información mediante DTOs.
+- Persistencia de datos con Entity Framework Core.
+- Visualización dinámica del catálogo desde Angular.
+- Presentación de precios en pesos colombianos (COP).
+- Visualización de disponibilidad de inventario.
+- Imágenes locales asociadas a los productos.
+
+### Gestión de usuarios y seguridad
+
+- Registro de usuarios.
+- Validación de correos electrónicos únicos.
+- Inicio de sesión implementado en el Backend.
+- Autenticación mediante JSON Web Tokens (JWT).
+- Protección de contraseñas mediante BCrypt.
+- Autorización basada en roles de Usuario y Administrador.
+- Restricción de operaciones según los permisos asignados.
+
+### Interfaz de usuario
+
+- Navegación mediante Angular Router.
+- Componentes independientes (Standalone Components).
+- Comunicación con el Backend mediante HttpClient.
+- Servicio centralizado para el consumo de la API.
+- Estados de carga, error y ausencia de productos.
+- Tarjetas de productos con imágenes.
+- Diseño adaptable a dispositivos móviles.
+- Efectos visuales e interacción sobre las tarjetas.
+
+---
+
+## Arquitectura y organización
+
+La aplicación utiliza una arquitectura desacoplada entre Frontend y Backend. El Backend organiza sus responsabilidades mediante capas para separar el procesamiento de solicitudes, la lógica de negocio y el acceso a datos.
+
+### Estructura general
 
 ```text
 ProyectoFullStack/
@@ -86,64 +94,120 @@ ProyectoFullStack/
 │
 ├── Frontend/
 │   └── frontend/
+│       ├── public/
+│       │   └── images/
 │       └── src/
 │           └── app/
 │               ├── pages/
-│               └── services/
+│               │   ├── inicio/
+│               │   ├── login/
+│               │   └── registro/
+│               ├── services/
+│               ├── app.config.ts
+│               └── app.routes.ts
 │
 ├── BaseDatos/
 ├── Documentacion/
 └── README.md
 ```
 
-## 🔄 Comunicación entre las tecnologías
+### Responsabilidades del Backend
 
-1. Angular realiza solicitudes HTTP.
-2. ASP.NET Core Web API recibe y procesa las solicitudes.
-3. Entity Framework Core permite consultar o modificar la información.
-4. SQL Server almacena los datos.
-5. El Backend devuelve una respuesta que Angular procesa y muestra al usuario.
+| Capa | Responsabilidad |
+|---|---|
+| Controllers | Recepción y gestión de solicitudes HTTP. |
+| Services | Ejecución de la lógica de negocio. |
+| Interfaces | Definición de contratos de servicios. |
+| Data | Configuración del contexto de persistencia. |
+| Models | Representación de las entidades del dominio. |
+| DTOs | Transferencia y validación de información. |
 
-## 🗄️ Base de datos
+### Flujo de comunicación
 
-Nombre de la base de datos:
+```text
+┌──────────────────────┐
+│       Angular        │
+│   Interfaz de usuario│
+└──────────┬───────────┘
+           │ HTTP / JSON
+           ▼
+┌──────────────────────┐
+│ ASP.NET Core Web API │
+│      Controllers     │
+└──────────┬───────────┘
+           ▼
+┌──────────────────────┐
+│       Services       │
+│    Lógica de negocio │
+└──────────┬───────────┘
+           ▼
+┌──────────────────────┐
+│ Entity Framework Core│
+│    Acceso a datos    │
+└──────────┬───────────┘
+           ▼
+┌──────────────────────┐
+│   Microsoft SQL     │
+│       Server         │
+└──────────────────────┘
+```
 
-`ProyectoFullStackDB`
+---
 
-La aplicación utiliza SQL Server y Entity Framework Core para administrar las entidades y sus migraciones.
+## Base de datos
 
-## ▶️ Ejecución del proyecto
+La aplicación utiliza Microsoft SQL Server como motor de persistencia.
 
-### Requisitos previos
+**Base de datos:** `ProyectoFullStackDB`
 
-- Visual Studio 2022.
+El acceso a los datos se realiza mediante Entity Framework Core, utilizando el enfoque Code First y migraciones para administrar los cambios en el esquema de la base de datos.
+
+La cadena de conexión se configura localmente en `appsettings.json`.
+
+---
+
+## Ejecución del proyecto
+
+### Requisitos
+
 - .NET 8 SDK.
-- SQL Server.
+- Visual Studio 2022.
+- Microsoft SQL Server.
 - SQL Server Management Studio.
 - Node.js y npm.
 - Angular CLI.
 
-### 1. Clonar el repositorio
+### 1. Obtener el código fuente
 
 ```bash
 git clone https://github.com/csanchezm21/ProyectoFullStack.git
+
+cd ProyectoFullStack
 ```
 
 ### 2. Configurar el Backend
 
-Abrir la solución del Backend en Visual Studio 2022.
+1. Abrir la solución del Backend en Visual Studio 2022.
+2. Configurar la cadena de conexión a SQL Server.
+3. Verificar la disponibilidad de la base de datos `ProyectoFullStackDB`.
+4. Aplicar las migraciones pendientes, si corresponde.
+5. Ejecutar el proyecto ASP.NET Core Web API.
 
-Configurar la cadena de conexión a SQL Server en `appsettings.json`, utilizando los datos de la instancia local.
+**API local:**
 
-**Importante:** No publicar contraseñas ni credenciales reales en el repositorio.
+```text
+https://localhost:7281
+```
 
-Verificar la base de datos y ejecutar las migraciones cuando sea necesario.
+**Documentación Swagger:**
 
-Iniciar el proyecto ASP.NET Core Web API.
+```text
+https://localhost:7281/swagger/index.html
+```
 
-### 3. Ejecutar el Frontend
+### 3. Configurar el Frontend
 
-Abrir una terminal dentro de la carpeta:
+Desde la raíz del repositorio, ingresar a la carpeta:
 
 ```bash
 cd Frontend/frontend
@@ -155,7 +219,7 @@ Instalar las dependencias:
 npm install
 ```
 
-Iniciar Angular:
+Iniciar el servidor de desarrollo:
 
 ```bash
 ng serve
@@ -163,37 +227,52 @@ ng serve
 
 Abrir en el navegador:
 
-`http://localhost:4200`
+```text
+http://localhost:4200
+```
 
-## 📌 Estado actual del proyecto
-
-El Backend cuenta con funcionalidades de productos, registro, inicio de sesión, autenticación JWT y autorización por roles.
-
-El Frontend ya cuenta con sus pantallas iniciales y realiza consultas exitosas al Backend para mostrar los productos almacenados en SQL Server.
-
-La integración de autenticación y las operaciones CRUD desde Angular continúan en desarrollo.
-
-## 🗺️ Próximas mejoras
-
-- [ ] Integrar el registro de usuarios desde Angular.
-- [ ] Integrar el inicio de sesión con JWT.
-- [ ] Almacenar y administrar el token de autenticación.
-- [ ] Implementar protección de rutas.
-- [ ] Implementar CRUD completo de productos desde Angular.
-- [ ] Mejorar validaciones y manejo de errores.
-- [ ] Realizar pruebas funcionales.
-- [ ] Desplegar la aplicación en la nube.
-- [ ] Completar la documentación técnica.
-
-## 👨‍💻 Autor
-
-**César Sánchez**
-
-Estudiante de Ingeniería de Software, desarrollando este proyecto como parte de su proceso de aprendizaje y preparación para oportunidades profesionales en desarrollo de software.
-
-- GitHub: https://github.com/csanchezm21
-- Proyecto: https://github.com/csanchezm21/ProyectoFullStack
+El Backend debe estar activo para permitir la consulta de productos desde Angular.
 
 ---
 
-⭐ Este proyecto continúa en desarrollo. Su objetivo es fortalecer conocimientos en desarrollo Backend, Frontend, bases de datos y construcción de aplicaciones Full Stack.
+## Configuración y seguridad
+
+Para ejecutar el proyecto correctamente:
+
+- Configurar las cadenas de conexión según el entorno local.
+- Mantener las credenciales fuera del control de versiones.
+- No publicar claves JWT ni contraseñas.
+- Verificar la configuración de CORS entre Angular y el Backend.
+- Utilizar HTTPS durante la ejecución local.
+
+---
+
+## Roadmap
+
+Las siguientes funcionalidades hacen parte de la evolución prevista de la solución:
+
+- [ ] Integración del registro de usuarios desde Angular.
+- [ ] Integración del inicio de sesión con JWT.
+- [ ] Gestión del token y estado de autenticación.
+- [ ] Protección de rutas según el rol del usuario.
+- [ ] Implementación del CRUD de productos desde Angular.
+- [ ] Administración de imágenes desde el Backend.
+- [ ] Pruebas funcionales y de integración.
+- [ ] Preparación para despliegue en un entorno de producción.
+
+---
+
+## Autor
+
+**César Sánchez**
+
+Desarrollador de software en formación, con enfoque en desarrollo Backend y Full Stack, construcción de API REST, gestión de bases de datos relacionales y desarrollo de aplicaciones web.
+
+**Tecnologías de interés:** C#, .NET, SQL Server, Angular y Java.
+
+- GitHub: [csanchezm21](https://github.com/csanchezm21)
+- Repositorio: [ProyectoFullStack](https://github.com/csanchezm21/ProyectoFullStack)
+
+---
+
+*Proyecto en desarrollo activo. La documentación y las funcionalidades se actualizan conforme evoluciona la solución.*
